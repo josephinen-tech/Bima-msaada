@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back-link" href="{{ url_for('sector_page', sector=sector) }}">&larr; Back to {{ sector_label }}</a>
+<section class="page-heading">
+    <p class="eyebrow">{{ sector_label }} insurance</p>
+    <h2>{{ company }}</h2>
+</section>
+
+<div class="stat-row">
+    <div class="stat-box">
+        <div class="value">{{ claims_paid }}%</div>
+        <div class="label">Claims paid</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ average if average else "N/A" }}</div>
+        <div class="label">Community rating ({{ review_count }} reviews)</div>
+    </div>
+</div>
+
+<canvas id="trustChart" height="120"></canvas>
+
+<section class="section-grid">
+    <div>
+        <h3>Cover options found in USSD</h3>
+        {% if packages|length == 0 %}
+        <p>No package estimate is listed yet for {{ company }} in {{ sector_label }}.</p>
+        {% endif %}
+        <div class="package-grid compact">
+            {% for p in packages %}
+            <article class="card package-card">
+                <span class="label">{{ p.label }}</span>
+                <strong>{{ p.price }}</strong>
+                <p>{{ p.summary }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    <aside class="claims-panel">
+        <h3>Claim steps</h3>
+        <ol>
+            {% for step in claims_steps.split('\n') %}
+            <li>{{ step[3:] if step[:2].isdigit() or step[:1].isdigit() else step }}</li>
+            {% endfor %}
+        </ol>
+    </aside>
+</section>
+
+<section class="content-band">
+    <div class="review-layout">
+        <form class="review-form" method="post" action="{{ url_for('add_company_review', sector=sector, company=company) }}">
+            <span class="label">Join the community</span>
+            <h3>Add your review</h3>
+            {% if review_status == "added" %}
+            <p class="notice success">Your review has been added.</p>
+            {% elif review_status == "missing" %}
+            <p class="notice error">Add a username and rating before submitting.</p>
+            {% endif %}
+            <label>
+                Username
+                <input name="username" maxlength="24" placeholder="e.g. Cheche" required>
+            </label>
+            <label>
+                Rating
+                <select name="rating" required>
+                    <option value="">Choose rating</option>
+                    <option value="5">5 stars</option>
+                    <option value="4">4 stars</option>
+                    <option value="3">3 stars</option>
+                    <option value="2">2 stars</option>
+                    <option value="1">1 star</option>
+                </select>
+            </label>
+            <label>
+                Comment
+                <textarea name="comment" rows="4" maxlength="240" placeholder="Share what happened, what worked, or what was confusing."></textarea>
+            </label>
+            <button type="submit">Post review</button>
+        </form>
+
+        <div>
+    <h3>What people are saying</h3>
+    {% if reviews|length == 0 %}
+    <p>No reviews yet for {{ company }} in {{ sector_label }}.</p>
+    {% endif %}
+    {% for r in reviews %}
+    <div class="review">
+        <div>
+            <span class="nickname">{{ r.nickname }}</span>
+            <span class="stars">{{ "\u2b50" * (r.rating|int) }}</span>
+        </div>
+        {% if r.comment %}<p>{{ r.comment }}</p>{% endif %}
+    </div>
+    {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('trustChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Claims paid', 'Community rating'],
+        datasets: [{
+            data: [{{ claims_paid }}, {{ community_percent }}],
+            backgroundColor: ['#534AB7', '#AFA9EC']
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        scales: { x: { min: 0, max: 100 } },
+        plugins: { legend: { display: false } }
+    }
+});
+</script>
+{% endblock %}

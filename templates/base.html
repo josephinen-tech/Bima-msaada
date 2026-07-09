@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bima Msaada</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1><a href="{{ url_for('home') }}">Bima Msaada</a></h1>
+            <nav class="top-nav" aria-label="Primary">
+                <a href="{{ url_for('home') }}#features">Features</a>
+                <a href="{{ url_for('home') }}#sectors">Sectors</a>
+                <a href="{{ url_for('home') }}#community">Community</a>
+            </nav>
+            <span class="ussd-badge">USSD + Web</span>
+        </div>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div>
+            <strong>Bima Msaada</strong>
+            <p>Plain-language insurance help built around real community signal.</p>
+        </div>
+        <nav aria-label="Footer">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('sector_page', sector='health') }}">Health</a>
+            <a href="{{ url_for('sector_page', sector='farm') }}">Farm</a>
+            <a href="{{ url_for('sector_page', sector='car') }}">Car</a>
+        </nav>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="landing-hero">
+    <div class="hero-copy">
+        <div>
+            <p class="eyebrow">Insurance help in plain language</p>
+            <h2>Choose cover with confidence, not guesswork.</h2>
+            <p>{{ learn_text }}</p>
+        </div>
+        <div class="hero-actions">
+            <a class="primary-action" href="#sectors">Compare sectors</a>
+            <a class="secondary-action" href="#community">See community reviews</a>
+        </div>
+        <div class="hero-proof" aria-label="Platform highlights">
+            <span><strong>6</strong> sectors</span>
+            <span><strong>24+</strong> insurer paths</span>
+            <span><strong>USSD</strong> synced</span>
+        </div>
+    </div>
+</section>
+
+<section class="feature-section" id="features">
+    <div class="section-heading">
+        <p class="eyebrow">What the app brings together</p>
+        <h3>A cleaner way to understand insurance before you buy or claim.</h3>
+    </div>
+    <div class="feature-grid">
+        <article class="feature-card">
+            <span class="feature-number">01</span>
+            <strong>USSD knowledge, richer screen</strong>
+            <p>Definitions, price bands, and claim steps from the USSD flow are available in the app.</p>
+        </article>
+        <article class="feature-card purple-feature">
+            <span class="feature-number">02</span>
+            <strong>Community reviews</strong>
+            <p>People can rate insurers with nicknames, so comparisons include lived experience.</p>
+        </article>
+        <article class="feature-card">
+            <span class="feature-number">03</span>
+            <strong>Claim readiness</strong>
+            <p>Each sector shows what to do when something happens, before the paperwork panic starts.</p>
+        </article>
+        <article class="feature-card feature-wide">
+            <span class="feature-number">04</span>
+            <strong>Built for people comparing under pressure</strong>
+            <p>Short explanations, visible price ranges, and direct sector routes keep the experience practical.</p>
+        </article>
+    </div>
+</section>
+
+<section class="content-band" id="sectors">
+    <div class="section-heading">
+        <p class="eyebrow">Choose a sector</p>
+        <h3>Compare insurers by the kind of cover you need.</h3>
+    </div>
+    <ul class="sector-list elevated-list">
+        {% for s in sectors %}
+        <li class="card">
+            <a href="{{ url_for('sector_page', sector=s) }}">
+                <strong>{{ sector_labels.get(s, s|capitalize) }}</strong>
+                <span>View companies, estimated prices, and claim steps</span>
+                <em>Explore</em>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="section-grid" id="community">
+    <div>
+        <h3>Words people ask about</h3>
+        <div class="glossary-grid">
+            {% for item in glossary %}
+            <article class="mini-card">
+                <strong>{{ item.word|capitalize }}</strong>
+                <p>{{ item.meaning }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    <aside class="community-note">
+        <span class="label">Community data</span>
+        <strong>Reviews use nicknames</strong>
+        <p>USSD reviews are shown with community usernames, so people can compare real experiences without exposing phone numbers.</p>
+    </aside>
+</section>
+{% endblock %}
